@@ -19,6 +19,7 @@ const Dictionary = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTopic, setSelectedTopic] = useState('all');
   const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState('all');
+  const [selectedHskLevel, setSelectedHskLevel] = useState('all');
   const [sortDirection, setSortDirection] = useState('asc');
   const [filteredWords, setFilteredWords] = useState([]);
   
@@ -74,6 +75,11 @@ const Dictionary = () => {
     if (selectedPartOfSpeech !== 'all') {
       result = result.filter(word => word.partOfSpeech === selectedPartOfSpeech);
     }
+
+    // Фильтрация по уровню HSK
+    if (selectedHskLevel !== 'all') {
+      result = result.filter(word => word.hskLevel === selectedHskLevel);
+    }
     
     // Сортировка по пиньиню
     result.sort((a, b) => a.pinyin.localeCompare(b.pinyin));
@@ -84,7 +90,7 @@ const Dictionary = () => {
     }
     
     setFilteredWords(result);
-  }, [words, searchQuery, selectedTopic, selectedPartOfSpeech, sortDirection]);
+  }, [words, searchQuery, selectedTopic, selectedPartOfSpeech, selectedHskLevel, sortDirection]);
 
   // Добавление нового слова (закомментировано)
   /*
@@ -231,6 +237,7 @@ const Dictionary = () => {
             </div>
             
             <div className="filters-container">
+              {/* Фильтр по теме */}
               <div className="filter-group">
                 <Filter className="filter-icon" />
                 <select
@@ -245,7 +252,8 @@ const Dictionary = () => {
                   ))}
                 </select>
               </div>
-              
+
+              {/* Фильтр по части речи */}
               <div className="filter-group">
                 <Filter className="filter-icon" />
                 <select
@@ -260,7 +268,26 @@ const Dictionary = () => {
                   ))}
                 </select>
               </div>
+
+               {/*Фильтр по уровню HSK */}
+              <div className="filter-group">
+                <Filter className="filter-icon" />
+                <select
+                  className="input filter-select"
+                  value={selectedHskLevel}
+                  onChange={(e) => setSelectedHskLevel(e.target.value)}
+                >
+                  <option value="all">Все уровни HSK</option>
+                  {/* Автоматически собираем уникальные уровни из базы */}
+                  {[...new Set(words.map(w => w.hskLevel).filter(Boolean))].map(level => (
+                    <option key={level} value={level}>
+                      HSK {level}
+                    </option>
+                  ))}
+                </select>
+              </div>
               
+              {/* Кнопка сортировки */}
               <button
                 onClick={() => setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc')}
                 className="btn btn-outline sort-btn"
