@@ -283,6 +283,9 @@ const Dictionary = () => {
             <div className="words-grid">
               {filteredWords.map((word) => (
                 <div key={word._id} className="word-card">
+                 {word.hskLevel && ( /* уровень hsk */
+                    <div className="hsk-badge">{word.hskLevel}</div>
+                  )}
                   <div className="word-chinese">{word.chinese}</div>
                   <div className="word-pinyin">{word.pinyin}</div>
                   <div className="word-translation">{word.translation}</div>

@@ -150,11 +150,13 @@
 }
 
 .word-card {
+  position: relative;
   background-color: white;
   border-radius: 0.5rem;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s ease;
+  overflow: hidden; /* Чтобы бейдж не вылезал за скругленные края */
 }
 
 .word-card:hover {
@@ -262,4 +264,18 @@
   .filter-select {
     width: 100%;
   }
+
+  .hsk-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #a01515;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-bottom-left-radius: 0.5rem;
+  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1px;
+}
 }

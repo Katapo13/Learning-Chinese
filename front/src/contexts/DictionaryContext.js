@@ -11,7 +11,8 @@ const initialWords = [
     pinyin: 'nǐ hǎo',
     translation: 'привет',
     partOfSpeech: 'phrase',
-    topic: 'greetings'
+    topic: 'greetings',
+    hskLevel: 'I'
   },
   {
     id: '2',
@@ -19,7 +20,8 @@ const initialWords = [
     pinyin: 'xiè xiè',
     translation: 'спасибо',
     partOfSpeech: 'phrase',
-    topic: 'greetings'
+    topic: 'greetings',
+    hskLevel: 'I'
   },
   {
     id: '3',
@@ -27,7 +29,8 @@ const initialWords = [
     pinyin: 'xué xí',
     translation: 'учиться',
     partOfSpeech: 'verb',
-    topic: 'education'
+    topic: 'education',
+    hskLevel: 'I'
   },
   {
     id: '4',
@@ -35,7 +38,8 @@ const initialWords = [
     pinyin: 'yǔ yán',
     translation: 'язык',
     partOfSpeech: 'noun',
-    topic: 'education'
+    topic: 'education',
+    hskLevel: 'I'
   },
   {
     id: '5',
@@ -43,7 +47,8 @@ const initialWords = [
     pinyin: 'zhōng guó',
     translation: 'Китай',
     partOfSpeech: 'noun',
-    topic: 'geography'
+    topic: 'geography',
+    hskLevel: 'I'
   },
   {
     id: '6',
@@ -51,7 +56,8 @@ const initialWords = [
     pinyin: 'péng yǒu',
     translation: 'друг',
     partOfSpeech: 'noun',
-    topic: 'relationships'
+    topic: 'relationships',
+    hskLevel: 'I'
   },
   {
     id: '7',
@@ -59,7 +65,8 @@ const initialWords = [
     pinyin: 'chī',
     translation: 'кушать',
     partOfSpeech: 'verb',
-    topic: 'food'
+    topic: 'food',
+    hskLevel: 'I'
   },
   {
     id: '8',
@@ -67,7 +74,8 @@ const initialWords = [
     pinyin: 'hē',
     translation: 'пить',
     partOfSpeech: 'verb',
-    topic: 'food'
+    topic: 'food',
+    hskLevel: 'I'
   }
 ];
 
