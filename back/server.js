@@ -6,6 +6,8 @@ const dictionaryRouter = require('./ControlDictionary/dictionaryRouter')
 const textRouter = require('./ControlText/textRouter')
 const testRouter = require('./ControlTest/testRouter')
 const exerciseRouter = require('./ControlExercise/exerciseRouter')
+const userRouter = require('./ControlUsers/userRouter.js') 
+const ttsRouter = require('./ControlTTS/ttsRouter')
 const port = process.env.PORT || 5000
 
 const app = express()
@@ -19,6 +21,8 @@ app.use("/api", dictionaryRouter)//url по которому будет слуш
 app.use("/api", textRouter)//url по которому будет слушаться для текстов
 app.use("/api", testRouter)//url по которому будет слушаться для тестов 
 app.use("/api", exerciseRouter)//url по которому будет слушаться для тестов 
+app.use("/api", userRouter)
+app.use("/api", ttsRouter)
 
 
 const start = async () => {
@@ -35,5 +39,7 @@ const start = async () => {
     console.log('Connection error:', e);
   }
 }
+
+
 
 start();
