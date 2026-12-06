@@ -144,13 +144,14 @@
   .translation-button {
     margin-bottom: 1rem;
   }
-  
+
   .translation-container {
-    background-color: #f9fafb;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
+  background-color: #f9fafb;
+  border-left: 4px solid #a01515; /* Красная полоска */
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
   
   .translation-title {
     font-weight: 600;
@@ -202,3 +203,76 @@
   .btn-outline:hover {
     background-color: #f5f3ff;
   }
+
+  /*аудио и переключатели */
+.text-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.audio-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.audio-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  color: #374151;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.audio-btn:hover:not(:disabled) {
+  background-color: #e5e7eb;
+  color: #a01515;
+}
+
+.audio-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.toggle-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Контейнер для пиньиня */
+.pinyin-container {
+  background-color: #f0fdf4; 
+  border-left: 4px solid #22c55e; 
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pinyin-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #166534;
+}
+
+/* Анимация пульсации */
+.pulse-anim {
+  animation: pulse 1s infinite;
+  color: #a01515;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}

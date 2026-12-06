@@ -1,6 +1,6 @@
 import { useState,useEffect } from 'react';
 import './css/Texts.css';
-import { FileText } from 'lucide-react';
+import { FileText, Volume2, Volume1 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import getLevelLabel from '../contexts/levelContext';
@@ -12,6 +12,8 @@ const Texts = () => {
   const [texts, setTexts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showPinyin, setShowPinyin] = useState(false);
+  const [playingTextId, setPlayingTextId] = useState(null);
 
 // Загрузка текстов из бэка
   useEffect(() => {
@@ -38,10 +40,46 @@ const Texts = () => {
   const handleTextClick = (text) => {
     setSelectedText(text);
     setShowTranslation(false);
+    setShowPinyin(false);
   };
+
 
   const handleBackClick = () => {
     setSelectedText(null);
+    // Останавливаем аудио при выходе, если оно играло
+    if (playingTextId) {
+      setPlayingTextId(null);
+    }
+  };
+
+  // Функция воспроизведения аудио
+  const playAudio = async (text, textId, rate = "0%") => {
+    if (playingTextId) return;
+    setPlayingTextId(textId);
+
+    try {
+      const response = await fetch('http://localhost:5000/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, rate })
+      });
+
+      if (!response.ok) throw new Error('Ошибка сети');
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+
+      audio.onended = () => {
+        setPlayingTextId(null);
+        URL.revokeObjectURL(audioUrl);
+      };
+
+      audio.play();
+    } catch (error) {
+      console.error('Ошибка воспроизведения:', error);
+      setPlayingTextId(null);
+    }
   };
 
   return (
@@ -111,20 +149,60 @@ const Texts = () => {
                 {getLevelLabel(selectedText.level)}
               </span>
             </div>
+
+            <div className="text-toolbar">
+              <div className="audio-controls">
+                <button 
+                  className="audio-btn" 
+                  onClick={() => playAudio(selectedText.content, selectedText._id, "0%")}
+                  disabled={playingTextId === selectedText._id}
+                  title="Обычная скорость"
+                >
+                  <Volume2 size={20} className={playingTextId === selectedText._id ? "pulse-anim" : ""} />
+                  <span>Слушать</span>
+                </button>
+                
+                <button 
+                  className="audio-btn" 
+                  onClick={() => playAudio(selectedText.content, selectedText._id, "-40%")}
+                  disabled={playingTextId === selectedText._id}
+                  title="Медленно"
+                >
+                  <Volume1 size={20} className={playingTextId === selectedText._id ? "pulse-anim" : ""} />
+                  <span>Медленно</span>
+                </button>
+              </div>
+
+              <div className="toggle-controls">
+                <button
+                  onClick={() => setShowPinyin(!showPinyin)}
+                  className={`btn ${showPinyin ? 'btn-primary' : 'btn-outline'}`}
+                >
+                  {showPinyin ? 'Скрыть пиньинь' : 'Показать пиньинь'}
+                </button>
+                <button
+                  onClick={() => setShowTranslation(!showTranslation)}
+                  className={`btn ${showTranslation ? 'btn-primary' : 'btn-outline'}`}
+                >
+                  {showTranslation ? 'Скрыть перевод' : 'Показать перевод'}
+                </button>
+              </div>
+            </div>
+            
+            {/* БЛОК ПИНЬИНЯ */}
+            {showPinyin && selectedText.pinyin && (
+              <div className="pinyin-container">
+                <h3 className="pinyin-title">Пиньинь:</h3>
+                {selectedText.pinyin.split('\n').map((paragraph, index) => (
+                  <p key={index} className="whitespace-pre-line">{paragraph}</p>
+                ))}
+              </div>
+            )}
             
             <div className="text-content">
               {selectedText.content.split('\n').map((paragraph, index) => (
                 <p key={index} className="whitespace-pre-line">{paragraph}</p>
               ))}
-            </div>
-            
-            <div className="translation-button">
-              <button
-                onClick={() => setShowTranslation(!showTranslation)}
-                className="btn btn-outline"
-              >
-                {showTranslation ? 'Скрыть перевод' : 'Показать перевод'}
-              </button>
             </div>
             
             {showTranslation && (
