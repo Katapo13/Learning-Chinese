@@ -25,6 +25,7 @@ const Dictionary = () => {
   const [selectedHskLevel, setSelectedHskLevel] = useState('all');
   const [sortDirection, setSortDirection] = useState('asc');
   const [filteredWords, setFilteredWords] = useState([]);
+  const [showPinyin, setShowPinyin] = useState(true);
   
   // Состояния для формы добавления 
   /*
@@ -320,6 +321,16 @@ const Dictionary = () => {
                   ))}
                 </select>
               </div>
+
+              {/* Кнопка переключения пиньиня */}
+              <button
+                onClick={() => setShowPinyin(!showPinyin)}
+                className={`btn ${showPinyin ? 'btn-primary' : 'btn-outline'}`}
+                style={{ display: 'flex', alignItems: 'center' }}
+              >
+                {showPinyin ? 'Скрыть пиньинь' : 'Показать пиньинь'}
+              </button>
+
               
               {/* Кнопка сортировки */}
               <button
@@ -348,7 +359,7 @@ const Dictionary = () => {
                     <div className="hsk-badge">{word.hskLevel}</div>
                   )}
 
-                  {/* блок с китайским словом и кнопками */}
+                  {/* блок с кнопками аудио*/}
                   <div className="word-chinese-wrapper">
                     <div className="audio-controls">
                       {/* Обычная скорость */}
@@ -374,7 +385,9 @@ const Dictionary = () => {
                   </div>
 
                   <div className="word-chinese">{word.chinese}</div>
-                  <div className="word-pinyin">{word.pinyin}</div>
+                  {showPinyin && (
+                    <div className="word-pinyin">{word.pinyin}</div>
+                  )}
                   <div className="word-translation">{word.translation}</div>
                   <div className="word-meta">
                     <span>{getPartOfSpeechLabel(word.partOfSpeech)}</span>
