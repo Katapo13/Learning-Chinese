@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Search, Filter, ArrowDown, ArrowUp } from 'lucide-react';
+import { Search, Filter, ArrowDown, ArrowUp, Volume2, Volume1 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { Book } from 'lucide-react';
 import topics from '../contexts/topicContext';
@@ -14,6 +14,9 @@ const Dictionary = () => {
   const [words, setWords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  //состояние для проигрование
+  const [playingWordId, setPlayingWordId] = useState(null); // Чтобы блокировать кнопки во время загрузки
   
   // Состояния для фильтрации и сортировки
   const [searchQuery, setSearchQuery] = useState('');
@@ -125,6 +128,37 @@ const Dictionary = () => {
   const getPartOfSpeechLabel = (value) => {
     const pos = partsOfSpeech.find(p => p.value === value);
     return pos ? pos.label : value;
+  };
+
+    // Функция для запроса и воспроизведения аудио
+  const playAudio = async (text, wordId, rate = "0%") => {
+    if (playingWordId) return; // Защита от спама кликами
+    setPlayingWordId(wordId);
+
+    try {
+      const response = await fetch('http://localhost:5000/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, rate })
+      });
+
+      if (!response.ok) throw new Error('Ошибка сети');
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+
+      // Когда музыка доиграет - убираем блокировку и чистим память
+      audio.onended = () => {
+        setPlayingWordId(null);
+        URL.revokeObjectURL(audioUrl);
+      };
+
+      audio.play();
+    } catch (error) {
+      console.error('Ошибка воспроизведения:', error);
+      setPlayingWordId(null);
+    }
   };
 
   return (
@@ -313,6 +347,32 @@ const Dictionary = () => {
                  {word.hskLevel && ( /* уровень hsk */
                     <div className="hsk-badge">{word.hskLevel}</div>
                   )}
+
+                  {/* блок с китайским словом и кнопками */}
+                  <div className="word-chinese-wrapper">
+                    <div className="audio-controls">
+                      {/* Обычная скорость */}
+                      <button 
+                        className="audio-btn" 
+                        onClick={() => playAudio(word.chinese, word._id, "0%")}
+                        disabled={playingWordId === word._id}
+                        title="Обычная скорость"
+                      >
+                        <Volume2 size={20} className={playingWordId === word._id ? "pulse-anim" : ""} />
+                      </button>
+                      
+                      {/* Замедленная скорость (-40%) */}
+                      <button 
+                        className="audio-btn" 
+                        onClick={() => playAudio(word.chinese, word._id, "-40%")}
+                        disabled={playingWordId === word._id}
+                        title="Медленно"
+                      >
+                        <Volume1 size={20} className={playingWordId === word._id ? "pulse-anim" : ""} />
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="word-chinese">{word.chinese}</div>
                   <div className="word-pinyin">{word.pinyin}</div>
                   <div className="word-translation">{word.translation}</div>

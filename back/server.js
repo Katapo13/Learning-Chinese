@@ -40,6 +40,4 @@ const start = async () => {
   }
 }
 
-
-
 start();

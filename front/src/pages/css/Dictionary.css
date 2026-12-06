@@ -248,6 +248,20 @@
   color: #991b1b;
 }
 
+.hsk-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #a01515;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-bottom-left-radius: 0.5rem;
+  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1px;
+}
+
 @media (max-width: 768px) {
   .form-grid {
     grid-template-columns: 1fr;
@@ -265,17 +279,50 @@
     width: 100%;
   }
 
-  .hsk-badge {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background-color: #a01515;
-  color: white;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: bold;
-  border-bottom-left-radius: 0.5rem;
-  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.1);
-  letter-spacing: 1px;
+
+
+
+/* Блок с кнопками */
+.audio-controls {
+  display: flex;
+  gap: 0.25rem;
 }
+
+/* Стили для кнопок динамиков */
+.audio-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.audio-btn:hover:not(:disabled) {
+  background-color: #f3f4f6;
+  color: #a01515;
+}
+
+.audio-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Анимация пульсации пока грузится/играет звук */
+.pulse-anim {
+  animation: pulse 1s infinite;
+  color: #a01515;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+  
 }
