@@ -4,12 +4,14 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true); //состояни загрузки
 
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
     if (savedUser) {
       setUser(JSON.parse(savedUser));
     }
+    setLoading(false);
   }, []);
 
   const login = async (email, password) => {
@@ -84,6 +86,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated,
         updateUser,
         updateProgress,
+        loading
       }}
     >
       {children}
