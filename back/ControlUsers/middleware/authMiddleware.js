@@ -17,4 +17,15 @@ module.exports = function (req, res, next){
         console.log(e)
         return res.status(403).json({message:"This user is not authorized"})
     }
+    
+};
+
+// проверка на роль ADMIN
+module.exports.requireAdmin = function (req, res, next) {
+    // req.user был установлен предыдущим middleware
+    if (req.user && req.user.roles && req.user.roles.includes('admin')) {
+        next();
+    } else {
+        return res.status(403).json({ message: "Not access. Administrator privileges required." });
+    }
 };
