@@ -6,10 +6,12 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true); //состояни загрузки
 
+  //ВОССТАНОВЛЕНИЕ СЕССИИ
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
     if (savedUser) {
-      setUser(JSON.parse(savedUser));
+      const parsedUser = JSON.parse(savedUser);
+      setUser(parsedUser.user || parsedUser);
     }
     setLoading(false);
   }, []);
@@ -27,7 +29,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     localStorage.setItem('user', JSON.stringify(data));
-    setUser(data);
+    setUser(data.user);
   };
 
   const register = async (email, userName, password) => {
@@ -72,6 +74,17 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       console.error('Ошибка сети:', err);
     }
+    
+  };
+
+  // Функция для получения токена из localStorage
+  const getToken = () => {
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      const parsedUser = JSON.parse(savedUser);
+      return parsedUser.token; // Возвращаем токен
+    }
+    return null;
   };
 
   const isAuthenticated = !!user;
@@ -86,7 +99,8 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated,
         updateUser,
         updateProgress,
-        loading
+        loading,
+        getToken
       }}
     >
       {children}
