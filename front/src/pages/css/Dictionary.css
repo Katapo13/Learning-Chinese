@@ -152,6 +152,7 @@
 .word-card {
   position: relative;
   background-color: white;
+  text-align: center;
   border-radius: 0.5rem;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -166,7 +167,7 @@
 .word-chinese {
   font-size: 1.5rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem ;
   color: #a01515;
 }
 
@@ -279,17 +280,25 @@
     width: 100%;
   }
 
-
+  
+}
 
 
 /* Блок с кнопками */
-.audio-controls {
+.audio-controls-dic {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
-  gap: 0.25rem;
+  background-color: #f9fafb;
+  border-bottom-right-radius: 0.5rem;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  overflow: hidden;
 }
 
 /* Стили для кнопок динамиков */
-.audio-btn {
+.audio-btn-dic {
   background: transparent;
   border: none;
   cursor: pointer;
@@ -302,12 +311,12 @@
   transition: all 0.2s ease;
 }
 
-.audio-btn:hover:not(:disabled) {
+.audio-btn-dic:hover:not(:disabled) {
   background-color: #f3f4f6;
   color: #a01515;
 }
 
-.audio-btn:disabled {
+.audio-btn-dic:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -324,5 +333,40 @@
   100% { transform: scale(1); opacity: 1; }
 }
 
-  
+/* Контейнер для кнопок управления (Редактировать/Удалить) */
+.admin-controls {
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  display: flex;
+  background-color: #f9fafb;
+  border-bottom-right-radius: 0.5rem;
+  overflow: hidden;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-btn {
+  background: transparent;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  transition: all 0.2s;
+
+}
+
+.admin-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.admin-btn.edit:hover {
+  color: #2563eb; /* Синий для редактирования */
+}
+
+.admin-btn.delete:hover {
+  color: #dc2626; /* Красный для удаления */
 }
